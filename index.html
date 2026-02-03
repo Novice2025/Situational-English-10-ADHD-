@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTATION: Lego Disruptive Chain Block Method™ - Story Mode 🚀</title>
+    <!-- Google Fonts for global typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    <!--
+        INLINE STYLES FOR INITIAL LOAD AND ROBUSTNESS:
+        These styles are included directly in the HTML to ensure the core "Batman Computer / Star Wars Console"
+        aesthetic is present immediately upon load, even before external CSS might fully parse or if you're
+        viewing the raw HTML without a build process. They carefully implement the color variables and design
+        specifics from the NEXTATION WEBSITE COLOUR SYSTEM AND USAGE.pdf.
+    -->
+    <style>
+        /* Global Colour Variables and Design Tokens */
+        :root {
+            --bg-main: #02030b;
+            --bg-gradient: radial-gradient(circle at top, #1c1f3b 0%, #050716 45%, #02030b 100%);
+            --card-bg: rgba(15, 18, 40, 0.92);
+            --card-soft-bg: rgba(18, 21, 50, 0.88);
+            --accent-cyan: #4ef2ff;
+            --accent-pink: #ff2f92;
+            --accent-green: #4dff9b;
+            --accent-yello: #ffe25f;
+            --accent-purple: #aa5dff;
+            --muted: rgba(255,255,255,0.65);
+            --border-glow: rgba(120,120,255,0.45);
+            --shadow-strong: 0 0 36px rgba(130,80,255,0.6);
+            --shadow-soft: 0 0 20px rgba(0,0,0,0.65);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition-fast: 0.18s ease-out;
+            --transition-med: 0.28s ease-out;
+
+            --tab-normal-bg: radial-gradient(circle at top, rgba(255,255,255,0.09), rgba(7,10,28,0.96));
+            --tab-normal-border: rgba(130,140,200,0.4);
+            --tab-hover-border-strong: rgba(120,120,255,0.6);
+            --tab-hover-shadow: 0 0 20px rgba(120,120,255,0.35);
+            --tab-active-bg: radial-gradient(circle at top, rgba(255,255,255,0.15), rgba(21,13,51,0.98));
+            --tab-active-border: rgba(103,255,196,0.9);
+            --tab-active-shadow: 0 0 24px rgba(79,255,204,0.6);
+            --tab-completed-bg: radial-gradient(circle at top, rgba(77,255,155,0.15), rgba(21,51,13,0.98));
+            --tab-completed-border: rgba(77,255,155,0.9);
+            --tab-completed-shadow: 0 0 24px rgba(77,255,155,0.6);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-main);
+            color: #E0E0E0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+            font-size: 1.1em;
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+        }
+
+        /* Layout Containers */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-strong);
+            border: 1px solid var(--border-glow);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--accent-cyan);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            text-shadow: 0 0 15px rgba(78,242,255,0.7);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.1em;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            flex-wrap: wrap; /* Allow tabs to wrap on smaller screens */
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab-item {
+            background: var(--tab-normal-bg);
+            border: 1px solid var(--tab-normal-border);
+            border-radius: var(--radius-sm);
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: var(--transition-med);
+            color: var(--muted);
+            font-weight: bold;
+            text-align: center;
+            flex-grow: 1; /* Allow tabs to grow and fill space */
+            min-width: 120px; /* Minimum width for each tab */
+            max-width: 180px; /* Maximum width for each tab */
+            box-shadow: var(--shadow-soft);
+        }
+
+        .tab-item:hover {
+            border-color: var(--tab-hover-border-strong);
+            box-shadow: var(--tab-hover-shadow);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .tab-item.active {
+            background: var(--tab-active-bg);
+            border-color: var(--tab-active-border);
+            box-shadow: var(--tab-active-shadow);
+            color: var(--accent-green);
+            transform: translateY(-1px);
+        }
+
+        .tab-item.completed {
+            background: var(--tab-completed-bg);
+            border-color: var(--tab-completed-border);
+            box-shadow: var(--tab-completed-shadow);
+            color: var(--accent-green);
+        }
+
+        /* Lesson Content Area */
+        .lesson-content-area {
+            background: var(--card-soft-bg);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            border: 1px solid rgba(120,120,255,0.3);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-content-area h2 {
+            color: var(--accent-pink);
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,47,146,0.6);
+            text-align: center;
+        }
+
+        .story-section, .exercise-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: var(--radius-sm);
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        .story-section p, .exercise-section p {
+            margin: 0 0 10px 0;
+            color: #F0F0F0;
+        }
+
+        .story-section strong, .exercise-section strong {
+            color: var(--accent-yello);
+        }
+
+        .separator {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            margin: 25px 0;
+        }
+
+        /* Exercise Specific Styles */
+        .exercise-section .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .exercise-section .options label:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--accent-cyan);
+        }
+
+        .exercise-section .options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--accent-green); /* Custom color for radio button */
+        }
+
+        .exercise-section button {
+            background: var(--accent-green);
+            color: var(--bg-main);
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transition-med);
+            box-shadow: 0 4px 15px rgba(77,255,155,0.4);
+        }
+
+        .exercise-section button:hover {
+            background: #6affb8;
+            box-shadow: 0 6px 20px rgba(77,255,155,0.6);
+            transform: translateY(-2px);
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(78,242,255,0.1);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            color: #E0E0E0;
+            box-shadow: inset 0 0 8px rgba(78,242,255,0.2);
+        }
+
+        .explanation p {
+            margin: 0;
+        }
+
+        .options label.correct {
+            background-color: rgba(77,255,155,0.2);
+            border-color: var(--accent-green);
+        }
+
+        .options label.incorrect {
+            background-color: rgba(255,47,146,0.2);
+            border-color: var(--accent-pink);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tab-item {
+                max-width: 100%;
+                margin-bottom: 5px;
+            }
+
+            .lesson-content-area h2 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>NEXTATION: Lego Disruptive Chain Block Method™ - Story Mode 🚀</h1>
+            <p>Unlock authentic English expressions through engaging Brazilian stories! 🇧🇷➡️🇺🇸🇬🇧</p>
+        </header>
+
+        <nav id="tab-navigation" class="tab-navigation">
+            <!-- Tabs will be dynamically inserted here by JavaScript -->
+        </nav>
+
+        <main class="lesson-content-area">
+            <h2 id="lesson-title"></h2>
+            <div id="lesson-content">
+                <!-- Lesson content will be dynamically loaded here by JavaScript -->
+                <p style="text-align: center; color: var(--muted);">Select a situation from the tabs above to begin your lesson! ✨</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 NEXTATION. All rights reserved. Powered by Inner AI. 🧠</p>
+        </footer>
+    </div>
+
+    <script>
+        // Array of lesson objects, each representing a tab's content
+        const lessons = [
+            {
+                id: 'situation1',
+                tabTitle: 'Situation 1',
+                expression: 'I am starving',
+                story_pt: `
+                    <p>No final de um longo dia de trabalho na construção, João sentiu um vazio no estômago que parecia um buraco negro. Ele olhou para seu colega, Pedro, e exclamou: "Cara, <strong style="color: var(--accent-yello);">estou morrendo de fome!</strong> Mal posso esperar para chegar em casa e comer um prato de feijão com arroz!" 👷‍♂️🍚</p>
+                `,
+                story_en: `
+                    <p>At the end of a long day working in construction, João felt an emptiness in his stomach that resembled a black hole. He looked at his colleague, Pedro, and exclaimed: "Man, <strong style="color: var(--accent-yello);">I am starving!</strong> I can barely wait to get home and eat a plate of rice and beans!" 👷‍♂️🍚</p>
+                `,
+                english_situation: `
+                    Used to express extreme hunger, much stronger than "I'm hungry." It conveys a sense of urgency and intense need for food. 😩🍔
+                `,
+                exercise: {
+                    question: 'Qual a melhor forma de expressar que você está com MUITA fome em inglês? 🤔',
+                    options: [
+                        { text: 'I am hungry', isCorrect: false },
+                        { text: 'I am starving', isCorrect: true },
+                        { text: 'I want food', isCorrect: false },
+                        { text: 'I need to eat', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "I am starving" é a expressão idiomática para "estou morrendo de fome" ou "estou faminto". É um intensificador de "hungry" e transmite a ideia de uma fome muito forte. 🗣️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation2',
+                tabTitle: 'Situation 2',
+                expression: 'I am stuffed',
+                story_pt: `
+                    <p>Depois de um churrasco de domingo na casa da Vó Maria, onde a picanha e a farofa não paravam de chegar, Lucas se recostou na cadeira, suspirando. "Vó, a comida estava maravilhosa, mas agora <strong style="color: var(--accent-yello);">estou estufado!</strong> Não consigo comer mais nada, nem um pedacinho de pudim!" 🍖🍮</p>
+                `,
+                story_en: `
+                    <p>After a Sunday barbecue at Grandma Maria's house, where the picanha and farofa kept coming, Lucas leaned back in his chair, sighing. "Grandma, the food was wonderful, but now <strong style="color: var(--accent-yello);">I am stuffed!</strong> I can't eat anything else, not even a tiny bit of pudding!" 🍖🍮</p>
+                `,
+                english_situation: `
+                    Used to express that you have eaten so much that you feel completely full and cannot eat any more. It's a common, informal way to describe being overfed. 🤰🍽️
+                `,
+                exercise: {
+                    question: 'Se você comeu demais e não aguenta mais, o que você diria em inglês? 😮',
+                    options: [
+                        { text: 'I am full', isCorrect: false },
+                        { text: 'I am satisfied', isCorrect: false },
+                        { text: 'I am stuffed', isCorrect: true },
+                        { text: 'I ate a lot', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "I am stuffed" é a expressão perfeita para quando você comeu tanto que se sente "cheio até a boca" ou "estufado". É mais forte e expressiva que "I am full". 🎈</p>
+                    `
+                }
+            },
+            {
+                id: 'situation3',
+                tabTitle: 'Situation 3',
+                expression: 'I am starving to death',
+                story_pt: `
+                    <p>O trânsito em São Paulo estava insuportável, e Ana estava presa no engarrafamento há duas horas, com o estômago roncando. Ela ligou para o marido: "Amor, <strong style="color: var(--accent-yello);">estou morrendo de fome!</strong> Se eu não comer algo em cinco minutos, acho que vou desmaiar!" 🚗💨</p>
+                `,
+                story_en: `
+                    <p>The traffic in São Paulo was unbearable, and Ana had been stuck in a jam for two hours, her stomach rumbling. She called her husband: "Honey, <strong style="color: var(--accent-yello);">I am starving to death!</strong> If I don't eat something in five minutes, I think I'm going to faint!" 🚗💨</p>
+                `,
+                english_situation: `
+                    An exaggerated, hyperbolic way to express extreme hunger, even more intense than "I am starving." It implies a dramatic and urgent need for food. 💀🍕
+                `,
+                exercise: {
+                    question: 'Qual expressão indica o nível mais extremo de fome? 🤯',
+                    options: [
+                        { text: 'I am hungry', isCorrect: false },
+                        { text: 'I am starving', isCorrect: false },
+                        { text: 'I am starving to death', isCorrect: true },
+                        { text: 'I need a snack', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "I am starving to death" é uma hipérbole para "estou morrendo de fome", indicando um nível de fome tão intenso que é quase insuportável. É uma forma dramática de expressar a necessidade urgente de comida. 🎭</p>
+                    `
+                }
+            },
+            {
+                id: 'situation4',
+                tabTitle: 'Situation 4',
+                expression: 'I am starving to death for a burger',
+                story_pt: `
+                    <p>Depois de ver um anúncio tentador na TV, Pedro não conseguia pensar em outra coisa. Ele virou para sua namorada e disse com os olhos brilhando: "Amor, <strong style="color: var(--accent-yello);">estou morrendo de fome por um hambúrguer!</strong> Precisamos ir àquela lanchonete agora!" 🍔✨</p>
+                `,
+                story_en: `
+                    <p>After seeing a tempting ad on TV, Pedro couldn't think of anything else. He turned to his girlfriend and said with sparkling eyes: "Honey, <strong style="color: var(--accent-yello);">I am starving to death for a burger!</strong> We need to go to that diner now!" 🍔✨</p>
+                `,
+                english_situation: `
+                    Expresses an intense, almost desperate craving for a specific food item. It combines extreme hunger with a particular desire. 🤤🍟
+                `,
+                exercise: {
+                    question: 'Como você expressaria uma vontade muito forte e específica de comer um hambúrguer? 🎯',
+                    options: [
+                        { text: 'I want a burger', isCorrect: false },
+                        { text: 'I am hungry for a burger', isCorrect: false },
+                        { text: 'I am starving to death for a burger', isCorrect: true },
+                        { text: 'I could eat a burger', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> Adicionar "for a [food item]" a "I am starving to death" intensifica a ideia de que você não só está com muita fome, mas também tem um desejo ardente por aquele alimento específico. É uma forma muito natural de expressar um "craving" forte. 🎯</p>
+                    `
+                }
+            },
+            {
+                id: 'situation5',
+                tabTitle: 'Situation 5',
+                expression: 'I am starving to death for a coke',
+                story_pt: `
+                    <p>Era um dia escaldante no Rio de Janeiro, e Maria tinha acabado de voltar da praia. Suada e com a garganta seca, ela abriu a geladeira e suspirou: "Ai, <strong style="color: var(--accent-yello);">estou morrendo de sede por uma Coca!</strong> Nada mais vai me refrescar agora." ☀️🥤</p>
+                `,
+                story_en: `
+                    <p>It was a scorching hot day in Rio de Janeiro, and Maria had just returned from the beach. Sweaty and with a dry throat, she opened the fridge and sighed: "Oh, <strong style="color: var(--accent-yello);">I am starving to death for a coke!</strong> Nothing else will refresh me now." ☀️🥤</p>
+                `,
+                english_situation: `
+                    Used to express an intense craving for a specific drink, often in a situation of extreme thirst or desire for refreshment. 🥵🍹
+                `,
+                exercise: {
+                    question: 'Qual frase melhor descreve uma vontade intensa de beber uma Coca-Cola? 💧',
+                    options: [
+                        { text: 'I want a coke', isCorrect: false },
+                        { text: 'I am thirsty for a coke', isCorrect: false },
+                        { text: 'I am starving to death for a coke', isCorrect: true },
+                        { text: 'I need a coke', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> Embora "starving" se refira a fome, a expressão "starving to death for a [drink]" é usada coloquialmente para expressar uma sede ou desejo *muito* intenso por uma bebida específica, quase como se você estivesse "morrendo de sede". É uma hipérbole comum. 🗣️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation6',
+                tabTitle: 'Situation 6',
+                expression: 'I am starving to death for a beer',
+                story_pt: `
+                    <p>Depois de jogar futebol com os amigos debaixo do sol forte, Ricardo estava exausto e desidratado. Ele se jogou no sofá e disse: "Ufa! <strong style="color: var(--accent-yello);">Estou morrendo de sede por uma cerveja!</strong> Uma gelada agora seria o paraíso." ⚽🍺</p>
+                `,
+                story_en: `
+                    <p>After playing soccer with friends under the strong sun, Ricardo was exhausted and dehydrated. He threw himself onto the couch and said: "Phew! <strong style="color: var(--accent-yello);">I am starving to death for a beer!</strong> A cold one right now would be heaven." ⚽🍺</p>
+                `,
+                english_situation: `
+                    Expresses an intense craving for a beer, often after physical exertion or in a situation where a refreshing drink is highly desired. 🍻🥅
+                `,
+                exercise: {
+                    question: 'Como expressar um desejo muito forte por uma cerveja em inglês? 🍻',
+                    options: [
+                        { text: 'I want a beer', isCorrect: false },
+                        { text: 'I am thirsty for a beer', isCorrect: false },
+                        { text: 'I am starving to death for a beer', isCorrect: true },
+                        { text: 'I need a beer', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> Assim como com "coke", "starving to death for a beer" é uma forma coloquial e exagerada de expressar um desejo *muito* intenso por uma cerveja, especialmente quando se está com sede ou exausto. É uma expressão idiomática comum. 🗣️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation7',
+                tabTitle: 'Situation 7',
+                expression: 'I am starving to death for a coffee',
+                story_pt: `
+                    <p>Era segunda-feira de manhã, e a máquina de café do escritório estava quebrada. Marina, que não funcionava sem sua dose matinal, resmungou: "<strong style="color: var(--accent-yello);">Estou morrendo de vontade de tomar um café!</strong> Não consigo nem pensar direito sem ele." ☕😴</p>
+                `,
+                story_en: `
+                    <p>It was Monday morning, and the office coffee machine was broken. Marina, who couldn't function without her morning dose, grumbled: "<strong style="color: var(--accent-yello);">I am starving to death for a coffee!</strong> I can't even think straight without it." ☕😴</p>
+                `,
+                english_situation: `
+                    Conveys an intense craving for coffee, often due to a strong habit or a need for a caffeine boost to start the day or stay focused. ☕🧠
+                `,
+                exercise: {
+                    question: 'Qual a melhor forma de expressar um desejo muito forte por café? ☕',
+                    options: [
+                        { text: 'I want coffee', isCorrect: false },
+                        { text: 'I am thirsty for coffee', isCorrect: false },
+                        { text: 'I am starving to death for a coffee', isCorrect: true },
+                        { text: 'I need coffee', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> Novamente, "starving to death for a coffee" é uma hipérbole para expressar um desejo *muito* forte e urgente por café, especialmente para quem tem o hábito de beber e precisa da cafeína. É uma expressão idiomática natural. 🗣️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation8',
+                tabTitle: 'Situation 8',
+                expression: "Don't make yourself a fool",
+                story_pt: `
+                    <p>Durante a reunião importante, Carlos estava prestes a interromper o chefe com uma piada inadequada. Seu colega, percebendo a gafe iminente, sussurrou: "<strong style="color: var(--accent-yello);">Não se faça de bobo!</strong> É melhor ficar quieto agora." 🤫🤦‍♂️</p>
+                `,
+                story_en: `
+                    <p>During the important meeting, Carlos was about to interrupt the boss with an inappropriate joke. His colleague, noticing the imminent blunder, whispered: "<strong style="color: var(--accent-yello);">Don't make yourself a fool!</strong> It's better to stay quiet now." 🤫🤦‍♂️</p>
+                `,
+                english_situation: `
+                    An admonition or warning to someone not to act foolishly, embarrass themselves, or do something that would make them look silly or stupid in front of others. 🚫🤡
+                `,
+                exercise: {
+                    question: 'Qual a melhor tradução para "Não se faça de bobo" em um contexto de aviso? ⚠️',
+                    options: [
+                        { text: 'Don\'t be silly', isCorrect: false },
+                        { text: 'Don\'t act foolishly', isCorrect: false },
+                        { text: 'Don\'t make yourself a fool', isCorrect: true },
+                        { text: 'Don\'t be a fool', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Don't make yourself a fool" é uma expressão idiomática que significa "não se coloque em uma situação embaraçosa" ou "não faça algo que o fará parecer estúpido". É um conselho para evitar um comportamento tolo. Enquanto "Don't be a fool" é mais direto e pode ser um insulto, "Don't make yourself a fool" é um aviso sobre as consequências de suas ações. 💡</p>
+                    `
+                }
+            },
+            {
+                id: 'situation9',
+                tabTitle: 'Situation 9',
+                expression: 'He is a speaker',
+                story_pt: `
+                    <p>No evento de tecnologia, a plateia estava ansiosa para ouvir o próximo palestrante. Maria comentou com seu amigo: "Aquele ali, o Dr. Silva, <strong style="color: var(--accent-yello);">ele é um palestrante</strong> renomado em inteligência artificial. Suas apresentações são sempre inspiradoras!" 🎤🤖</p>
+                `,
+                story_en: `
+                    <p>At the technology event, the audience was eager to hear the next presenter. Maria commented to her friend: "That one, Dr. Silva, <strong style="color: var(--accent-yello);">he is a speaker</strong> renowned in artificial intelligence. His presentations are always inspiring!" 🎤🤖</p>
+                `,
+                english_situation: `
+                    Describes someone who gives public speeches, often professionally, on various topics. It refers to their role as a presenter or orator. 🗣️👨‍🏫
+                `,
+                exercise: {
+                    question: 'Qual palavra descreve melhor alguém que faz apresentações públicas ou palestras? 🧑‍💻',
+                    options: [
+                        { text: 'He is a talker', isCorrect: false },
+                        { text: 'He is a lecturer', isCorrect: false },
+                        { text: 'He is a speaker', isCorrect: true },
+                        { text: 'He is a presenter', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Speaker" é a palavra mais comum e direta para descrever alguém que faz palestras ou discursos públicos, especialmente em conferências ou eventos. "Lecturer" é mais específico para o ambiente acadêmico (universidade), e "presenter" pode ser mais amplo, mas "speaker" é o termo chave para "palestrante". 🎤</p>
+                    `
+                }
+            },
+            {
+                id: 'situation10',
+                tabTitle: 'Situation 10',
+                expression: 'He is very excited',
+                story_pt: `
+                    <p>Gabriel, um menino de sete anos, mal conseguia dormir na noite anterior à sua viagem para a Disney. Seus pais o viram pulando de alegria pela manhã. A mãe sorriu para o pai e disse: "Olha o Gabriel! <strong style="color: var(--accent-yello);">Ele está muito animado!</strong>" O pai concordou, vendo a alegria contagiante do filho. 🥳🎢</p>
+                `,
+                story_en: `
+                    <p>Gabriel, a seven-year-old boy, could barely sleep the night before his trip to Disney. His parents saw him jumping with joy in the morning. His mother smiled at his father and said: "Look at Gabriel! <strong style="color: var(--accent-yello);">He is very excited!</strong>" His father agreed, seeing his son's contagious joy. 🥳🎢</p>
+                `,
+                english_situation: `
+                    Describes someone feeling great enthusiasm, anticipation, or joy about something. It conveys a strong positive emotional state. 🤩🎉
+                `,
+                exercise: {
+                    question: 'Qual o melhor sinônimo para "very excited" no contexto de grande entusiasmo? 🤔',
+                    options: [
+                        { text: 'Very calm', isCorrect: false },
+                        { text: 'Very bored', isCorrect: false },
+                        { text: 'Very enthusiastic', isCorrect: true },
+                        { text: 'Very tired', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Very excited" significa estar com grande entusiasmo, antecipação ou alegria. É uma emoção positiva e forte. É crucial para falantes de português entender que "excited" em inglês se refere a entusiasmo e não a excitação sexual, que tem outras traduções. 🎉</p>
+                    `
+                }
+            }
+        ];
+
+        let currentLessonIndex = -1;
+        let activeTabElement = null;
+
+        function renderLesson(lessonIndex) {
+            const lesson = lessons[lessonIndex];
+            const lessonContentDiv = document.getElementById('lesson-content');
+            const lessonTitleH2 = document.getElementById('lesson-title');
+
+            lessonTitleH2.innerHTML = `🔹 ${lesson.tabTitle} — <span style="color: var(--accent-yello);">${lesson.expression}</span>`;
+            lessonContentDiv.innerHTML = ''; // Clear previous content
+
+            // Story in Portuguese
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">História em Português 🇧🇷</h3>
+                <div class="story-section">
+                    ${lesson.story_pt}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Story in English
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">Story in English 🇺🇸🇬🇧</h3>
+                <div class="story-section">
+                    ${lesson.story_en}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Real-feeling English Situation
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">Real-Feeling English Situation 💡</h3>
+                <div class="story-section">
+                    ${lesson.english_situation}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Quick Exercise
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-yello); text-shadow: 0 0 8px rgba(255,226,95,0.5);">Quick Exercise ✅</h3>
+                <div class="exercise-section">
+                    ${lesson.exercise.question}
+                    <div class="options" id="exercise-options-${lessonIndex}">
+                        ${lesson.exercise.options.map((option, idx) => `
+                            <label>
+                                <input type="radio" name="exercise-q-${lessonIndex}" value="${idx}" data-correct="${option.isCorrect}">
+                                ${option.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button onclick="checkExerciseAnswer(${lessonIndex})">CHECK ANSWER</button>
+                    <div class="explanation" id="exercise-explanation-${lessonIndex}" style="display: none;">
+                        ${lesson.exercise.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkExerciseAnswer(lessonIndex) {
+            const optionsDiv = document.getElementById(`exercise-options-${lessonIndex}`);
+            const explanationDiv = document.getElementById(`exercise-explanation-${lessonIndex}`);
+            const radios = optionsDiv.querySelectorAll('input[type="radio"]');
+            let selectedCorrect = false;
+
+            radios.forEach(radio => {
+                const label = radio.closest('label');
+                label.classList.remove('correct', 'incorrect');
+                if (radio.checked) {
+                    if (radio.dataset.correct === 'true') {
+                        label.classList.add('correct');
+                        selectedCorrect = true;
+                    } else {
+                        label.classList.add('incorrect');
+                    }
+                }
+            });
+
+            explanationDiv.style.display = 'block';
+
+            if (selectedCorrect && currentLessonIndex !== -1) {
+                const tabElement = document.querySelector(`.tab-item[data-lesson-id="${lessons[currentLessonIndex].id}"]`);
+                if (tabElement && !tabElement.classList.contains('completed')) {
+                    tabElement.classList.add('completed');
+                }
+            }
+        }
+
+        function setActiveTab(tabElement, lessonIndex) {
+            if (activeTabElement) {
+                activeTabElement.classList.remove('active');
+            }
+            tabElement.classList.add('active');
+            activeTabElement = tabElement;
+            currentLessonIndex = lessonIndex;
+            renderLesson(lessonIndex);
+        }
+
+        // Initialize tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabNavigation = document.getElementById('tab-navigation');
+            lessons.forEach((lesson, index) => {
+                const tabItem = document.createElement('div');
+                tabItem.classList.add('tab-item');
+                tabItem.textContent = lesson.tabTitle;
+                tabItem.dataset.lessonId = lesson.id;
+                tabItem.addEventListener('click', () => setActiveTab(tabItem, index));
+                tabNavigation.appendChild(tabItem);
+            });
+
+            // Set initial active tab (Situation 1)
+            if (lessons.length > 0) {
+                const firstTab = tabNavigation.querySelector('.tab-item');
+                if (firstTab) {
+                    setActiveTab(firstTab, 0);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
